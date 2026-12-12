@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff3333">
+
+    <title>Number Guessing Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <h1>🎯 Number Guessing Game</h1>
+
+        <p>Guess the secret number!</p>
+
+        <h3>Select Difficulty</h3>
+
+        <select id="difficulty">
+            <option value="easy">Easy (1-10)</option>
+            <option value="medium">Medium (1-50)</option>
+            <option value="hard">Hard (1-100)</option>
+        </select>
+
+        <br><br>
+
+        <input
+            type="number"
+            id="guessInput"
+            placeholder="Enter your guess"
+        >
+
+        <button id="guessButton">
+            Submit Guess
+        </button>
+
+        <button id="restartButton" onclick="startGame()" hidden>
+            Play Again
+        </button>
+
+        <p id="message">Good luck!</p>
+
+        <p>
+            Attempts: <span id="attempts">0</span>
+        </p>
+
+        <p>
+            Score: <span id="score">0</span>
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+     if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("Offline support enabled!"))
+            .catch(error => console.error("Service Worker error:", error));
+             });
+              }
+</script>
+
+</body>
+</html>
